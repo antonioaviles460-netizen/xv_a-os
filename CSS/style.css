@@ -1,0 +1,442 @@
+/* --- ESTILOS GLOBALES Y FUENTES --- */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+    /* Colores del Diseño */
+    --color-magenta: #d106e0; 
+    --color-gold: #FFD700; 
+    --color-green-accent: #a7b851; 
+
+    /* Colores Base */
+    --color-dark: #333333; 
+    --color-light: #ffffff; 
+    --color-background-sections: #ffffff; 
+    --color-text-body: #444444;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--color-text-body); 
+    line-height: 1.6;
+    
+    /* --- FONDO PROFESIONAL GRADIENTE --- */
+    background: linear-gradient(135deg, var(--color-magenta) 0%, #d186bf 50%, var(--color-green-accent) 100%);
+    background-attachment: fixed;
+}
+
+/* --- PANTALLA DE BIENVENIDA (INTRO) --- */
+#welcome-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* ⚠️ CAMBIA la URL de la imagen de fondo */
+    background: url('fondo_flores.jpg') center/cover no-repeat; 
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+#welcome-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.welcome-content {
+    background-color: rgba(255, 255, 255, 0.95); 
+    color: var(--color-dark);
+    padding: 50px 30px; 
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); 
+}
+
+.welcome-content h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4.5rem; 
+    color: var(--color-magenta); 
+    margin-bottom: 5px;
+}
+
+.welcome-content h2 {
+    font-size: 1.6rem; 
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.quince-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: var(--color-text-body);
+}
+
+/* --- BOTÓN DE ENTRADA (Mismo estilo que CTA) --- */
+#enter-button {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1.1rem;
+    padding: 12px 30px;
+    background-color: var(--color-green-accent);
+}
+
+/* --- BOTÓN DE MÚSICA --- */
+.music-toggle-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: var(--color-gold); 
+    color: var(--color-dark);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    z-index: 900;
+}
+
+.music-toggle-btn.playing {
+    background-color: var(--color-magenta); 
+    color: var(--color-light);
+}
+
+/* --- CONTENIDO PRINCIPAL --- */
+.invitation-content.hidden {
+    display: none;
+}
+
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- SECCIÓN HERO (PORTADA) --- */
+.hero {
+    /* ⚠️ CAMBIA la URL de la imagen principal */
+    background: url('quince_hero.jpg') center/cover no-repeat; 
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+    color: var(--color-light); 
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+    margin-bottom: 35px;
+    border-radius: 10px;
+}
+
+.hero-text h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 5rem;
+    color: var(--color-gold); 
+    text-shadow: 5px 5px 60px rgba(0, 0, 0, 0.9);
+}
+
+.hero-text h2 {
+    font-size: 1.8rem;
+    margin-top: -10px;
+    font-weight: 400;
+}
+
+/* --- CONTADOR REGRESIVO --- */
+#countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    background-color: rgba(40, 0, 40, 0.9); 
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 25px;
+    color: var(--color-light);
+    font-family: 'Cormorant Garamond', serif;
+}
+
+#countdown div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.1rem; 
+    font-weight: 400;
+}
+
+#countdown span {
+    font-size: 3rem; 
+    color: var(--color-gold); 
+    line-height: 1;
+    font-weight: 700;
+}
+
+/* --- ESTILOS DE SECCIONES GENERALES --- */
+.section {
+    padding: 40px 30px;
+    margin-bottom: 35px;
+    border-radius: 10px;
+    background-color: var(--color-background-sections); 
+    border: 3px solid var(--color-magenta); 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.section-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem; 
+    color: var(--color-magenta); 
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-text {
+    text-align: center;
+    font-size: 1.4rem; 
+    margin-bottom: 20px;
+}
+
+.section-text-small {
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+.parents-list p {
+    text-align: center;
+    font-size: 1.4rem; 
+    margin-bottom: 15px;
+}
+
+.mt-4 {
+    margin-top: 30px;
+}
+
+.mt-2 {
+    margin-top: 15px;
+}
+
+/* --- SECCIÓN DE EVENTOS Y MAPAS --- */
+.event-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; 
+    font-weight: 700;
+    color: var(--color-magenta);
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.event-info {
+    font-size: 1.3rem;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.strong-place {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+.separator {
+    margin: 30px auto; 
+    border-color: #eee;
+    width: 50%;
+}
+
+.map-embed-container {
+    overflow: hidden;
+    padding-bottom: 75%; 
+    position: relative;
+    height: 0;
+    margin: 20px 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.map-embed-container iframe {
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    border: 0;
+}
+
+.map-button {
+    display: block;
+    width: 70%;
+    margin: 25px auto;
+    padding: 12px;
+    background-color: var(--color-green-accent); 
+    color: var(--color-light); 
+    text-align: center;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.map-button:hover {
+    background-color: #8c9b3d; 
+}
+
+/* --- SECCIÓN GALERÍA --- */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+.photo-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s;
+}
+
+.photo-grid img:hover {
+    transform: scale(1.05);
+}
+
+/* --- SECCIÓN INFO ADICIONAL --- */
+.info-item {
+    padding: 15px 0;
+    border-bottom: 1px dashed #e0e0e0;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.icon-info {
+    font-size: 2.5rem;
+    color: var(--color-gold);
+    display: block;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+
+/* --- SECCIÓN CONFIRMACIÓN (FINAL) --- */
+.pass-note {
+    background-color: #fce4ec; 
+    color: var(--color-dark); 
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    text-align: center;
+    border: 1px solid var(--color-magenta);
+}
+
+.cta-button {
+    display: block;
+    width: 80%;
+    margin: 20px auto 0;
+    padding: 15px;
+    background-color: var(--color-gold); 
+    color: var(--color-dark); 
+    font-size: 1.3rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.primary-cta {
+    background-color: var(--color-magenta);
+    color: var(--color-light);
+    font-size: 1.4rem;
+}
+
+.primary-cta:hover {
+    background-color: #9f05ad; 
+    transform: translateY(-2px);
+}
+
+/* --- MODAL (FORMULARIO) --- */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 2000; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto;
+    background-color: rgba(0,0,0,0.7); 
+}
+
+.modal-content {
+    background-color: var(--color-background-sections); 
+    border: 3px solid var(--color-magenta);
+    margin: 15% auto; 
+    padding: 30px 20px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 450px;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-content h3 {
+    text-align: center;
+    color: var(--color-magenta); 
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.modal-content label {
+    display: block;
+    margin-top: 15px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.modal-content input[type="text"],
+.modal-content input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1.1rem;
+}
+
+/* --- ANIMACIÓN EN SCROLL --- */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- MEDIA QUERIES --- */
+@media (max-width: 400px) {
+    .hero-text h1 { font-size: 4rem; }
+    #countdown span { font-size: 2.5rem; }
+    .section-title { font-size: 2.5rem; }
+    .section-text { font-size: 1.2rem; }
+}
